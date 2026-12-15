@@ -11,40 +11,42 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                echo 'Checking out source code'
                 checkout scm
+            }
+        }
+
+        stage('Check Java and Maven') {
+            steps {
+                bat 'java -version'
+                bat 'mvn -version'
             }
         }
 
         stage('Build') {
             steps {
-                echo 'Building Spring Boot application'
-                sh './mvnw clean compile'
+                bat 'mvn clean compile'
             }
         }
 
         stage('Test') {
             steps {
-                echo 'Running unit tests'
-                sh './mvnw test'
+                bat 'mvn test'
             }
         }
 
         stage('Package') {
             steps {
-                echo 'Packaging application'
-                sh './mvnw package -DskipTests'
+                bat 'mvn package -DskipTests'
             }
         }
     }
 
     post {
         success {
-            echo 'Healthcare application build successful!'
+            echo 'Healthcare Backend CI Pipeline Successful!'
         }
-
         failure {
-            echo 'Build failed. Check Jenkins console output.'
+            echo 'Healthcare Backend CI Pipeline Failed!'
         }
     }
 }
