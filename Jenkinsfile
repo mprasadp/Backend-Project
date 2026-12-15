@@ -4,6 +4,7 @@ pipeline {
 
     tools {
         jdk 'JDK17'
+        maven 'MAVEN'
     }
 
     stages {
