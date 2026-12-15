@@ -4,7 +4,6 @@ import java.util.List;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
-
 import org.springframework.stereotype.Service;
 
 import com.example.demo.Entity.Appointment;

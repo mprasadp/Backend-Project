@@ -19,6 +19,8 @@ import lombok.Setter;
 
 @Entity
 @Table(name="appointments")
+@Getter
+@Setter
 public class Appointment {
 	
 	@Id
@@ -46,7 +48,7 @@ public class Appointment {
     private AppointmentStatus status;
 
     @Column(nullable = false)
-    private String consultationNotes;
+    private String consultationNotes = "";
 
 	public Long getId() {
 		return id;
