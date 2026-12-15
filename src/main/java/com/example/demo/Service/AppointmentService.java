@@ -96,5 +96,50 @@ public class AppointmentService {
 	    return appointmentRepository.save(appointment);
 	}
 	
+	public Appointment getAppointmentById(Long appointmentId) {
+
+		Appointment appointment = appointmentRepository.findById(appointmentId)
+            					.orElseThrow(() ->new RuntimeException("Appointment not found"));
+		return appointment;
+	}
+	
+	public List<Appointment> getAllAppointments(){
+		return appointmentRepository.findAll();
+	}
+	
+	public List<Appointment> getPatientAppointments(Long patientId) {
+		return appointmentRepository.findByPatientId(patientId);
+	}
+	
+	
+	public List<Appointment> getDoctorAppointments(Long doctorId) {
+
+		// Check whether doctor exists
+		doctorRepository.findById(doctorId).orElseThrow(() ->new RuntimeException("Doctor not found"));
+
+		// Fetch doctor appointments
+		return appointmentRepository.findByDoctorId(doctorId);
+	}
+	
+	public Appointment updateAppointmentStatus(Long appointmentId,AppointmentStatus newStatus) {
+
+		// 1. Find Appointment
+		Appointment appointment = appointmentRepository.findById(appointmentId)
+									.orElseThrow(() ->new RuntimeException("Appointment not found"));
+
+		// 2. Check Current Status
+		AppointmentStatus currentStatus = appointment.getStatus();
+
+		// 3. Validate Status Transition
+		if (currentStatus == AppointmentStatus.CANCELLED || currentStatus == AppointmentStatus.REJECTED) {
+			throw new RuntimeException("Cannot update a cancelled or rejected appointment");
+		}
+
+		// 4. Update Status
+		appointment.setStatus(newStatus);
+
+		// 5. Save Updated Appointment
+		return appointmentRepository.save(appointment);
+	}
 
 }
