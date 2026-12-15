@@ -6,10 +6,12 @@ import java.util.Collection;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
 import com.example.demo.Entity.Appointment;
 import com.example.demo.Entity.Appointment.AppointmentStatus;
 
+@Repository
 public interface AppointmentRepository extends JpaRepository<Appointment, Long> {
 	List<Appointment> findByPatientId(Long patientId);
 
@@ -19,6 +21,6 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Long> 
         Long doctorId,
         LocalDate date,
         LocalTime time,
-        Collection<AppointmentStatus> status
+        List<AppointmentStatus> status
     );
 }
