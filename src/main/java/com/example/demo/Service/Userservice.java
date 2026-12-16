@@ -11,9 +11,11 @@ import com.example.demo.Repository.UserRepository;
 public class Userservice {
 	
 	private final UserRepository useRepository;
+	private final EmailService emailService;
 	
-	public Userservice(UserRepository userRepository) {
+	public Userservice(UserRepository userRepository,EmailService emailService) {
 		this.useRepository = userRepository;
+		this.emailService = emailService;
 	}
 	
 	//Register User
@@ -26,12 +28,41 @@ public class Userservice {
 			user.setRole(User.Role.PATIENT);
 		}
 		
-		return useRepository.save(user);
+		User saveUser = useRepository.save(user);
+		
+		emailService.sendEmail(saveUser.getEmail(), "Registration Successful",  
+				"Welcome "+saveUser.getFullName()+"! Your account has been created successfully.");
+		
+		return saveUser;
 	}
 	
 	//Get All Users
 	public List<User> getAllUser(){
 		return useRepository.findAll();
+	}
+	
+	//Get User By Id
+	public User getUserById(Long id) {
+		return useRepository.findById(id)
+				.orElseThrow(()->new RuntimeException("User Not Found"));
+	}
+	
+	 // Get User By Email
+	public User getUserByEmail(String email) {
+		return useRepository.findByEmail(email)
+				.orElseThrow(()->new RuntimeException("Email Not Found"));
+	}
+	
+	//Delete User
+	public String deleteUser(Long id) {
+		User user = getUserById(id);
+		useRepository.delete(user);
+		return "User deleted successfully";
+	}
+	
+	// check Mail
+	public boolean emailExists(String email) {
+		return useRepository.existsByEmail(email);
 	}
 
 }
