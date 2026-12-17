@@ -26,7 +26,7 @@ public class Usercontroller {
 	public Usercontroller(Userservice userSerivice) {
 		this.userSerivice = userSerivice;
 	}
-	 
+	
 	// Register User
     @PostMapping("/register")
 	public ResponseEntity<User> registerUser(@RequestBody User user){
